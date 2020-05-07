@@ -1,0 +1,44 @@
+# Concept
+
+Small SMD parts (e.g. capacitors, resistors) are stored in boxes. For a feed the nozzle grabs some parts from the heap and drops them in a DropBox.
+In the DropBox vision is used to detect parts laying correctly, these are picked. Other parts are dropped again and again, until they lay upside up.
+On Heap change, left over Parts are moved back.
+
+# Usage
+
+## Heaps
+
+Heaps are boxed that are large enough, that the nozzle can move 2mm in each direction from the center.
+For the Heap there are two pipelines: one for creating a training image, the other for detection of parts that can be feed. This pipeline should have a very low false positive rate.
+
+## DropBox
+A DropBox has one Pipeline. It should detect every part inside the bin. Avoid false negatives.
+
+# Pipelines
+
+## Heap Feed
+
+## Heap Training
+
+## DropBox
+
+### Green
+`<cv-pipeline>
+   <stages>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.ImageCapture" name="capture" enabled="true" settle-first="true" count="1"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.BlurGaussian" name="blur" enabled="true" kernel-size="5"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.ConvertColor" name="bgr2hsv" enabled="true" conversion="Bgr2Hsv"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.MaskHsv" name="mask" enabled="true" auto="false" fraction-to-mask="0.0" hue-min="60" hue-max="95" saturation-min="128" saturation-max="255" value-min="0" value-max="150" invert="false" binary-mask="true"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.MaskCircle" name="maskCircle" enabled="true" diameter="450"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.FindContours" name="maskContours" enabled="true" retrieval-mode="List" approximation-method="None"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.FilterContours" name="filteredContours" enabled="true" contours-stage-name="maskContours" min-area="250.0" max-area="15000.0"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.MinAreaRectContours" name="rectRaw" enabled="true" contours-stage-name="filteredContours"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.OrientRotatedRects" name="rectOrient" enabled="true" rotated-rects-stage-name="rectRaw" orientation="Landscape" negate-angle="false"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.ImageRecall" name="recall" enabled="true" image-stage-name="capture"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.DrawRotatedRects" name="drawRect" enabled="true" rotated-rects-stage-name="rectOrient" thickness="2" draw-rect-center="true" rect-center-radius="10" show-orientation="true"/>
+   </stages>
+</cv-pipeline>`
+
+### White
+
+### Black
