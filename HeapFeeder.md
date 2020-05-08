@@ -15,7 +15,7 @@ For a reliable function the PnP machine should be equipped with:
 
 ## Heaps
 
-Heaps are boxed that are large enough, that the nozzle can move 2mm in each direction from the center.
+Heaps are boxed that are large enough, that the nozzle can move 1.5mm (+ some play) in each direction from the center.
 For the Heap there are two pipelines: one for creating a training image, the other for detection of parts that can be feed. This pipeline should have a very low false positive rate.
 
 ## DropBox
