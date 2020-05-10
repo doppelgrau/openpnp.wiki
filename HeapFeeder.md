@@ -7,9 +7,9 @@ On Heap change, left over Parts are moved back.
 For a reliable function the PnP machine should be equipped with:
 
 * Vacuum sensor (needed)
-* BlowOff function (suggested to avoid parts sticking to the nozzle)
+* BlowOff function (highly suggested to avoid parts sticking to the nozzle)
 * Good top vision camera & light
-* DropBoxes with uniform ground (I use colored PETG and marker dots at the bottom - avery 3088)
+* DropBoxes with uniform ground (I use colored PETG and marker dots at the bottom - AVERY 3088)
 
 # Usage
 
