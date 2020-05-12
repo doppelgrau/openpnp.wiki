@@ -15,13 +15,14 @@ For a reliable function the PnP machine should be equipped with:
 
 ## Heaps
 
-Heaps are boxed that are large enough, that the nozzle can move 1.5mm (+ some play) in each direction from the center.
+Heaps are boxed that are large enough, that the nozzle can move 1.5mm (+ some play) in each direction from the center. They store the parts. (One Heap = one kind of parts, eg. 10k 0603 resistors)
 For the Heap there are two pipelines: one for creating a training image, the other for detection of parts that can be feed. This pipeline should have a very low false positive rate.
 
 ## DropBox
 A DropBox has one Pipeline. It should detect every part inside the bin. Avoid false negatives.
 
 # Pipelines
+Expect that the pipelines need some tuning. Especially the Mask creation in the different pipelines is very sensitive to changes in the lightening conditions. Depending on your camera resolution some size-filters may also need adjustment.
 
 ## Heap Feed
 
