@@ -4,6 +4,8 @@ Small SMD parts (e.g. capacitors, resistors) are stored in boxes. For a feed the
 In the DropBox vision is used to detect parts laying correctly, these are picked. Other parts are dropped again and again, until they lay upside up.
 On Heap change, left over Parts are moved back.
 
+It's a slow feeder concept, but need very little space on the table.
+
 For a reliable function the PnP machine should be equipped with:
 
 * Vacuum sensor (needed)
