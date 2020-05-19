@@ -79,9 +79,9 @@ Expect that the pipelines need some tuning. Especially the Mask creation in the 
       </cv-stage>
       <cv-stage class="org.openpnp.vision.pipeline.stages.ConvertColor" name="9" enabled="true" conversion="Bgr2Gray"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.Normalize" name="17" enabled="true"/>
-      <cv-stage class="org.openpnp.vision.pipeline.stages.MatchPartsTemplate" name="4" enabled="true" log="false" template-stage-name="13" model-stage-name="8" threshold="0.9"/>
-      <cv-stage class="org.openpnp.vision.pipeline.stages.ConvertColor" name="21" enabled="true" conversion="Gray2Bgr"/>
-      <cv-stage class="org.openpnp.vision.pipeline.stages.DrawRotatedRects" name="20" enabled="true" rotated-rects-stage-name="results" thickness="1" draw-rect-center="false" rect-center-radius="20" show-orientation="false"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.MatchPartsTemplate" name="results" enabled="true" log="false" template-stage-name="13" model-stage-name="8" threshold="0.9"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.ImageRecall" name="15" enabled="true" image-stage-name="0"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.DrawRotatedRects" name="20" enabled="true" rotated-rects-stage-name="results" thickness="2" draw-rect-center="false" rect-center-radius="20" show-orientation="true"/>
    </stages>
 </cv-pipeline>`
 
@@ -121,7 +121,7 @@ If successful, copy the image inside the .openpnp2-Folder from "templates/new" t
       <cv-stage class="org.openpnp.vision.pipeline.stages.ImageCapture" name="0" enabled="true" settle-first="true" count="1"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.BlurGaussian" name="2" enabled="true" kernel-size="5"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.ConvertColor" name="3" enabled="true" conversion="Bgr2Gray"/>
-      <cv-stage class="org.openpnp.vision.pipeline.stages.Threshold" name="7" enabled="true" threshold="100" auto="true" invert="false"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.Threshold" name="7" enabled="true" threshold="100" auto="false" invert="false"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.MaskCircle" name="4" enabled="true" diameter="450"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.BlurMedian" name="1" enabled="true" kernel-size="9"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.FindContours" name="8" enabled="true" retrieval-mode="List" approximation-method="None"/>
