@@ -30,7 +30,8 @@ Expect that the pipelines need some tuning. Especially the Mask creation in the 
 
 ### Green
 
-`<cv-pipeline>
+```
+<cv-pipeline>
    <stages>
       <cv-stage class="org.openpnp.vision.pipeline.stages.ImageCapture" name="0" enabled="true" settle-first="false" count="1"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.BlurGaussian" name="1" enabled="true" kernel-size="5"/>
@@ -55,16 +56,18 @@ Expect that the pipelines need some tuning. Especially the Mask creation in the 
       <cv-stage class="org.openpnp.vision.pipeline.stages.ImageRecall" name="24" enabled="true" image-stage-name="0"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.DrawRotatedRects" name="20" enabled="true" rotated-rects-stage-name="results" thickness="2" draw-rect-center="false" rect-center-radius="20" show-orientation="true"/>
    </stages>
-</cv-pipeline>`
+</cv-pipeline>
+```
 
 ### Black
-`<cv-pipeline>
+```
+<cv-pipeline>
    <stages>
       <cv-stage class="org.openpnp.vision.pipeline.stages.ImageCapture" name="0" enabled="true" settle-first="false" count="1"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.BlurGaussian" name="1" enabled="true" kernel-size="19"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.ConvertColor" name="19" enabled="true" conversion="Bgr2Gray"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.MaskCircle" name="2" enabled="true" diameter="450"/>
-      <cv-stage class="org.openpnp.vision.pipeline.stages.Threshold" name="5" enabled="true" threshold="100" auto="false" invert="false"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.Threshold" name="5" enabled="true" threshold="70" auto="false" invert="false"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.BlurMedian" name="3" enabled="true" kernel-size="7"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.FindContours" name="6" enabled="true" retrieval-mode="List" approximation-method="None"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.FilterContours" name="7" enabled="true" contours-stage-name="6" min-area="500.0" max-area="100000.0"/>
@@ -83,7 +86,8 @@ Expect that the pipelines need some tuning. Especially the Mask creation in the 
       <cv-stage class="org.openpnp.vision.pipeline.stages.ImageRecall" name="15" enabled="true" image-stage-name="0"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.DrawRotatedRects" name="20" enabled="true" rotated-rects-stage-name="results" thickness="2" draw-rect-center="false" rect-center-radius="20" show-orientation="true"/>
    </stages>
-</cv-pipeline>`
+</cv-pipeline>
+```
 
 ## Heap Training
 
@@ -94,7 +98,8 @@ If successful, copy the image inside the .openpnp2-Folder from "templates/new" t
 
 ### Green
 
-`<cv-pipeline>
+```
+<cv-pipeline>
    <stages>
       <cv-stage class="org.openpnp.vision.pipeline.stages.ImageCapture" name="0" enabled="true" settle-first="true" count="1"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.BlurGaussian" name="2" enabled="true" kernel-size="5"/>
@@ -112,16 +117,18 @@ If successful, copy the image inside the .openpnp2-Folder from "templates/new" t
       <cv-stage class="org.openpnp.vision.pipeline.stages.CreateModelTemplateImage" name="14" enabled="true" model-stage-name="10" degrees="-90.0"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.WritePartTemplateImage" name="13" enabled="true" template-file="" extension=".png" prefix="top-" as-package="false"/>
    </stages>
-</cv-pipeline>`
+</cv-pipeline>
+```
 
 ### Black
 
-`<cv-pipeline>
+```
+<cv-pipeline>
    <stages>
       <cv-stage class="org.openpnp.vision.pipeline.stages.ImageCapture" name="0" enabled="true" settle-first="true" count="1"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.BlurGaussian" name="2" enabled="true" kernel-size="5"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.ConvertColor" name="3" enabled="true" conversion="Bgr2Gray"/>
-      <cv-stage class="org.openpnp.vision.pipeline.stages.Threshold" name="7" enabled="true" threshold="100" auto="false" invert="false"/>
+      <cv-stage class="org.openpnp.vision.pipeline.stages.Threshold" name="7" enabled="true" threshold="80" auto="false" invert="false"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.MaskCircle" name="4" enabled="true" diameter="450"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.BlurMedian" name="1" enabled="true" kernel-size="9"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.FindContours" name="8" enabled="true" retrieval-mode="List" approximation-method="None"/>
@@ -134,7 +141,8 @@ If successful, copy the image inside the .openpnp2-Folder from "templates/new" t
       <cv-stage class="org.openpnp.vision.pipeline.stages.CreateModelTemplateImage" name="14" enabled="true" model-stage-name="10" degrees="90.0"/>
       <cv-stage class="org.openpnp.vision.pipeline.stages.WritePartTemplateImage" name="13" enabled="true" template-file="" extension=".png" prefix="top-" as-package="false"/>
    </stages>
-</cv-pipeline>`
+</cv-pipeline>
+```
 
 ## DropBox
 
@@ -213,7 +221,6 @@ These pipelines should detect all parts inside a dropBox. No matter what orienta
 ## Generator
 
 Small bash script that get part of the name and x/y koorinates of the first heap and creates other.
-```
 #!/bin/bash
 
 feeder=$1
@@ -235,7 +242,7 @@ for row in $rows; do
          curX=$(echo "$curX + $rowWidth" | bc)
     fi
     for collum in $collums; do
-        curY=$(echo "$coordY + $collum * $centerDistance" | bc)
+        curY=$(echo "$coordY + ($collum - 1) * $centerDistance" | bc)
         firstX=$curX
         if [ $[ $rowCounter % 2 ] -eq 0 ]; then
             firstX=$(echo "$firstX - ( $centerDistance + $rowWidth ) / 2" | bc)
@@ -243,7 +250,7 @@ for row in $rows; do
             firstX=$(echo "$firstX + ( $centerDistance + $rowWidth ) / 2" | bc)
         fi
         cat <<EOFEOFEOF
-         <feeder class="org.openpnp.machine.reference.feeder.ReferenceHeapFeeder" id="FDR1589919900911" name="HF $feeder - $row$collum" enabled="false" part-id="HeapFeeder-Dummy" retry-count="2" pick-retry-count="2" drop-box-id="$dropBox" box-depth="-25.0" last-feed-depth="-5" throw-away-drop-box-content-after-failed-feeds="7" required-vacuum-difference="300">
+         <feeder class="org.openpnp.machine.reference.feeder.ReferenceHeapFeeder" id="FDR$RANDOM$RANDOM$RANDOM$RANDOM$RANDOM" name="HF $feeder - $row$collum" enabled="false" part-id="HeapFeeder-Dummy" retry-count="2" pick-retry-count="2" drop-box-id="$dropBox" box-depth="-25.0" last-feed-depth="-5" throw-away-drop-box-content-after-failed-feeds="7" required-vacuum-difference="300">
             <location units="Millimeters" x="$curX" y="$curY" z="-18.0" rotation="0.0"/>
             <way-1 units="Millimeters" x="$firstX" y="$curY" z="0.0" rotation="0.0"/>
             <way-2 units="Millimeters" x="$firstX" y="$lastY" z="0.0" rotation="0.0"/>
