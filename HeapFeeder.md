@@ -220,7 +220,9 @@ These pipelines should detect all parts inside a dropBox. No matter what orienta
 
 ## Generator
 
-Small bash script that get part of the name and x/y koorinates of the first heap and creates other.
+Small bash script that get part of the name and x/y coordinates of the first heap and creates other.
+
+```
 #!/bin/bash
 
 feeder=$1
